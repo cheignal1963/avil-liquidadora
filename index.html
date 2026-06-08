@@ -1,10 +1,151 @@
-<!DOCTYPE html>
-<html>
+ <!DOCTYPE html>
+<html lang="es">
 <head>
-  <title>AVIL Liquidadora</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AVIL Liquidadora | Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
-  <h1>Bienvenido a AVIL Liquidadora</h1>
-  <p>Este es mi primer sitio publicado con GitHub Pages.</p>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo-area">
+                <div class="logo">AVIL</div>
+                <span>LIQUIDADORA</span>
+            </div>
+            <nav class="nav-menu">
+                <a href="#" class="nav-item active">
+                    <span class="nav-icon">📊</span> Dashboard
+                </a>
+                <a href="#" class="nav-item">
+                    <span class="nav-icon">⚠️</span> Excepciones
+                </a>
+                <a href="#" class="nav-item">
+                    <span class="nav-icon">🤖</span> Motor RPA
+                </a>
+                <a href="#" class="nav-item">
+                    <span class="nav-icon">📦</span> Bóveda Digital
+                </a>
+                <a href="#" class="nav-item">
+                    <span class="nav-icon">⛓️</span> Blockchain Node
+                </a>
+            </nav>
+            <div class="powered-by">
+                <p>Powered by</p>
+                <p class="cheignal">Cheignal Technology</p>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="top-header">
+                <h1>AVIL LIQUIDADORA</h1>
+                <div class="header-right">
+                    <span class="user-name">Arquitecto</span>
+                    <div class="avatar">AV</div>
+                </div>
+            </header>
+
+            <!-- Metrics -->
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <div class="metric-icon">📋</div>
+                    <div class="metric-info">
+                        <h3>Siniestros Procesados</h3>
+                        <p class="metric-value">1,204</p>
+                        <span class="trend up">+12% hoy</span>
+                    </div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-icon">💰</div>
+                    <div class="metric-info">
+                        <h3>Capital Validado</h3>
+                        <p class="metric-value">$4.5M</p>
+                        <span class="trend">0 Fugas</span>
+                    </div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-icon">⚡</div>
+                    <div class="metric-info">
+                        <h3>Ahorro RPA</h3>
+                        <p class="metric-value">92%</p>
+                        <span class="trend up">vs manual</span>
+                    </div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-icon">🛡️</div>
+                    <div class="metric-info">
+                        <h3>Rechazados Hoy</h3>
+                        <p class="metric-value">47</p>
+                        <span class="trend down">Fraude prevenido</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Upload Section -->
+            <div class="upload-section">
+                <h2>📄 Ingresar Nuevo Siniestro</h2>
+                <div class="ramo-selector">
+                    <label>Motor Agnóstico (Seleccione Ramo):</label>
+                    <select id="ramo-select">
+                        <option value="salud">Salud / Gastos Médicos (Farmacia)</option>
+                        <option value="auto">Automotriz (Talleres)</option>
+                        <option value="agricola">Agrícola (Reporte Meteorológico)</option>
+                        <option value="hogar">Hogar / Daños Físicos</option>
+                    </select>
+                </div>
+                <div class="dropzone" id="dropzone">
+                    <div class="dropzone-content">
+                        <span class="upload-icon">📎</span>
+                        <p>Arrastra la boleta de farmacia, PDF o imagen del siniestro aquí</p>
+                        <button class="btn-secondary" id="upload-btn">Seleccionar Documento</button>
+                    </div>
+                    <input type="file" id="file-input" hidden accept="image/*,application/pdf">
+                </div>
+                <button class="btn-primary" id="process-btn">🚀 Procesar con Motor AVIL</button>
+            </div>
+
+            <!-- Results Section -->
+            <div class="results-section hidden" id="results-section">
+                <div class="ocr-result">
+                    <h3>🔍 Extracción OCR</h3>
+                    <div class="ocr-data" id="ocr-data">
+                        <!-- Resultados dinámicos -->
+                    </div>
+                </div>
+                <div class="blockchain-result">
+                    <h3>⛓️ Registro Blockchain</h3>
+                    <div class="blockchain-data" id="blockchain-data">
+                        <!-- Hash y timestamp -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Claims -->
+            <div class="recent-claims">
+                <div class="section-header">
+                    <h2>📋 Expedientes Recientes</h2>
+                    <button class="btn-text">Ver todos</button>
+                </div>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr><th>ID</th><th>Asegurado</th><th>Ramo</th><th>Monto</th><th>Estado</th></tr>
+                        </thead>
+                        <tbody id="claims-table">
+                            <tr><td>#SIN-8842</td><td>Juan Pérez</td><td>Salud</td><td>$1,500,000</td><td class="success">Pagado B.Chain</td></tr>
+                            <tr><td>#SIN-8841</td><td>María Silva</td><td>Automotriz</td><td>$450,000</td><td class="success">Pagado B.Chain</td></tr>
+                            <tr><td>#SIN-8840</td><td>Empresa Agrícola</td><td>Agrícola</td><td>$12,450,000</td><td class="warning">En Auditoría</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
 </body>
 </html>
